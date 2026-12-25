@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lagu untuk Azzam</title>
+<meta name="claude:search" content="Ucapan anniversary 10 bulan untuk Azzam berupa pemutar piringan hitam. Tombol putar memutar lagu dan menampilkan pesan bergantian di bawah foto polaroid. Bernuansa merah anggur.">
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;background:#4a1024;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:#4a1024;color:#ffe9e2;font:18px/1.6 Lora,serif;text-align:center}
+main{max-width:26rem;margin:auto;padding:2rem 1.25rem}
+h1{font:400 3.2rem/1.1 Sacramento,cursive;margin:0 0 1.5rem}
+figure{margin:0 auto;width:80%;background:#fffaf5;color:#4a1024;padding:.8rem .8rem .4rem;transform:rotate(-3deg);box-shadow:0 10px 24px #0007}
+img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#e8c9c4}
+figcaption{font:400 1.9rem Sacramento,cursive}
+#piring{width:9rem;aspect-ratio:1;margin:2rem auto 1rem;border-radius:50%;background:radial-gradient(circle,#4a1024 4px,#f2a1a8 5px 30px,transparent 31px),repeating-radial-gradient(#111 0 3px,#2b2b2b 4px 5px);animation:putar 4s linear infinite paused}
+#piring.jalan{animation-play-state:running}
+@keyframes putar{to{transform:rotate(360deg)}}
+button{font:inherit;cursor:pointer;background:#ffe9e2;color:#4a1024;border:0;border-radius:99px;padding:.7rem 2rem}
+#teks{min-height:4rem;font-style:italic}
+@media(prefers-reduced-motion:reduce){#piring{animation:none}}
+[hidden]{display:none!important}
+nav{display:flex;justify-content:center;gap:1rem;margin-top:1.5rem}
+#peluk{background:#4a1024;color:#fff;align-self:center}
+.hati{position:fixed;top:-2rem;font-size:1.6rem;pointer-events:none;animation:jatuh 3s linear forwards}
+@keyframes jatuh{to{transform:translateY(110vh) rotate(180deg)}}
+#slide{min-height:22rem;display:flex;flex-direction:column;justify-content:center;background:#fffaf5;color:#4a1024;border-radius:12px;padding:1.5rem}
+h2{font:400 2.6rem Sacramento,cursive;margin:0}
+</style>
+</head>
+<body>
+<main>
+<section id="cover">
+<h1>Happy 10 bulan, Azzam</h1>
+<figure><img src="foto.jpg" alt="About you"><figcaption>about you</figcaption></figure>
+<div id="piring"></div>
+<button id="tombol">Putar lagu kita</button>
+<p id="teks" aria-live="polite"></p>
+</section>
+<section id="slide" hidden aria-live="polite"><h2 id="judul"></h2><p id="isi"></p><button id="peluk" hidden>Kirim peluk 🤍</button><p id="balas"></p></section>
+<nav><button id="balik" hidden>Kembali</button><button id="maju">Lanjut</button></nav>
+<audio id="lagu" src="lagu.mp3" loop></audio>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const h=[["Untuk Azzam","Ada beberapa hal yang mau aku bilang ke kamu."],["Awal cerita","Sepuluh bulan lalu kita mulai, dan aku senang kita masih di sini."],["Senyum kamu","Hari yang capek jadi lebih ringan kalau ada kabar dari kamu."],["Obrolan kita","Dari yang penting sampai yang random, aku suka semuanya."],["Waktu ngambek","Kita pernah kesal, tapi tetap milih ngobrol dan baikan."],["Terima kasih","Makasih sudah sabar, perhatian, dan mau dengerin ceritaku."],["Harapanku","Semoga kamu sehat, urusanmu lancar, dan kita tetap saling dukung."],["Happy 10 bulan ❤","Masih banyak cerita yang mau aku isi bareng kamu. Sayang kamu."]];
+let p=-1;
+function tampil(){
+ $("cover").hidden=p>=0;$("slide").hidden=p<0;$("balik").hidden=p<0;
+ if(p>=0){$("judul").textContent=h[p][0];$("isi").textContent=h[p][1]}
+ $("peluk").hidden=p!=h.length-1;$("balas").textContent="";
+ $("maju").textContent=p==h.length-1?"Ke cover":"Lanjut";
+}
+$("maju").onclick=()=>{p=p==h.length-1?-1:p+1;tampil()};
+$("balik").onclick=()=>{p--;tampil()};
+$("peluk").onclick=()=>{
+ $("balas").textContent="Peluk terkirim. Sekarang giliran kamu peluk aku balik ya.";
+ for(let n=0;n<30;n++){const e=document.createElement("span");e.className="hati";e.textContent=["❤","🤍","💗"][n%3];e.style.left=Math.random()*95+"vw";e.style.animationDelay=Math.random()+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),4500)}
+};
+$("tombol").onclick=()=>{
+ const a=$("lagu");
+ if(a.paused){a.play().then(()=>{$("piring").classList.add("jalan");$("tombol").textContent="Jeda";$("teks").textContent=""}).catch(()=>{$("teks").textContent="Lagunya belum bisa diputar. Cek file lagu.mp3."})}
+ else{a.pause();$("piring").classList.remove("jalan");$("tombol").textContent="Putar lagu kita"}
+};
+</script>
+</body>
+</html>
